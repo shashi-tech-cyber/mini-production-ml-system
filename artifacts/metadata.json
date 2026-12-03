@@ -1,0 +1,144 @@
+{
+  "artifact_version": "20261203-153927",
+  "model": "LightGBM",
+  "metric_used_for_early_stopping": "average_precision",
+  "threshold": 0.03803108282960843,
+  "baseline_threshold": 0.9957821130149278,
+  "threshold_policy": "minimum expected cost on VALIDATION, cost_FN=20.0, cost_FP=1.0",
+  "train_prior": 0.001842816790779874,
+  "neg_pos_ratio": 541.6475409836065,
+  "best_params": {
+    "n_estimators": 2000,
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "min_child_samples": 20,
+    "subsample": 0.85,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 10.0,
+    "scale_pos_weight": 23.273322517071055,
+    "random_state": 42
+  },
+  "best_iteration": 825,
+  "val_pr_auc": 0.8597216638821389,
+  "raw_input_cols": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount",
+    "hour_of_day"
+  ],
+  "model_features": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "log_amount",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "max_missing_features": 5,
+  "feature_importance_gain_top10": [
+    [
+      "V14",
+      1456795.8869846808
+    ],
+    [
+      "V10",
+      38812.177533216774
+    ],
+    [
+      "V4",
+      25695.202413617168
+    ],
+    [
+      "V17",
+      19919.719283017796
+    ],
+    [
+      "V12",
+      14442.34342695633
+    ],
+    [
+      "V8",
+      9091.670731834602
+    ],
+    [
+      "V11",
+      7744.227302704472
+    ],
+    [
+      "V7",
+      5967.484103586059
+    ],
+    [
+      "V18",
+      5878.880694947438
+    ],
+    [
+      "log_amount",
+      5722.983186542522
+    ]
+  ],
+  "n_train": 198609,
+  "n_val": 41735,
+  "seed": 42,
+  "python": "3.10.2",
+  "libs": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.1",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.1",
+    "lightgbm": "4.7.0"
+  },
+  "created_at": "2026-12-03T15:39:27.480021+00:00"
+}

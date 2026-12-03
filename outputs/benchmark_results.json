@@ -1,0 +1,38 @@
+{
+  "environment": {
+    "python": "3.10.2",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.31",
+    "cpu_count": 4,
+    "processor": "x86_64"
+  },
+  "inproc_single_row": {
+    "n": 1000,
+    "p50_ms": 2.7479820000735344,
+    "p95_ms": 3.6651120001579325,
+    "p99_ms": 4.133507280130289,
+    "mean_ms": 2.9092169510013264,
+    "max_ms": 47.8436410003269
+  },
+  "batch": [
+    {
+      "rows": 1000,
+      "median_seconds": 0.02717686699998012,
+      "records_per_sec": 36796.000068761845
+    },
+    {
+      "rows": 10000,
+      "median_seconds": 0.20928614500007825,
+      "records_per_sec": 47781.47163060537
+    },
+    {
+      "rows": 100000,
+      "median_seconds": 2.2276492359997064,
+      "records_per_sec": 44890.37070287361
+    },
+    {
+      "rows": 500000,
+      "median_seconds": 11.482418728000084,
+      "records_per_sec": 43544.83248209204
+    }
+  ]
+}

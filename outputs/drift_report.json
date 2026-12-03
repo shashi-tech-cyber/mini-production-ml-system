@@ -1,0 +1,122 @@
+{
+  "no_injected_shift (held-out test)": {
+    "action": "TRIGGER_RETRAIN",
+    "n_alert": 6,
+    "n_warn": 12,
+    "n_ok": 13,
+    "score_psi": 0.010145120633245066,
+    "top_features": [
+      {
+        "feature": "hour_of_day",
+        "psi": 5.4532,
+        "status": "ALERT"
+      },
+      {
+        "feature": "V1",
+        "psi": 0.9632,
+        "status": "ALERT"
+      },
+      {
+        "feature": "V3",
+        "psi": 0.7138,
+        "status": "ALERT"
+      }
+    ]
+  },
+  "amount_x3 (inflation / new merchant mix)": {
+    "action": "TRIGGER_RETRAIN",
+    "n_alert": 7,
+    "n_warn": 12,
+    "n_ok": 12,
+    "score_psi": 0.013067901521957685,
+    "top_features": [
+      {
+        "feature": "hour_of_day",
+        "psi": 5.4532,
+        "status": "ALERT"
+      },
+      {
+        "feature": "V1",
+        "psi": 0.9632,
+        "status": "ALERT"
+      },
+      {
+        "feature": "V3",
+        "psi": 0.7138,
+        "status": "ALERT"
+      }
+    ]
+  },
+  "V14,V17 shifted -2 std (upstream feature change)": {
+    "action": "TRIGGER_RETRAIN",
+    "n_alert": 9,
+    "n_warn": 12,
+    "n_ok": 10,
+    "score_psi": 0.7299895439461241,
+    "top_features": [
+      {
+        "feature": "hour_of_day",
+        "psi": 5.4532,
+        "status": "ALERT"
+      },
+      {
+        "feature": "V14",
+        "psi": 4.804,
+        "status": "ALERT"
+      },
+      {
+        "feature": "V17",
+        "psi": 3.4086,
+        "status": "ALERT"
+      }
+    ]
+  },
+  "V3 40% null (broken upstream join)": {
+    "action": "TRIGGER_RETRAIN",
+    "n_alert": 6,
+    "n_warn": 12,
+    "n_ok": 13,
+    "score_psi": 0.013260837546781215,
+    "top_features": [
+      {
+        "feature": "hour_of_day",
+        "psi": 5.4532,
+        "status": "ALERT"
+      },
+      {
+        "feature": "V1",
+        "psi": 0.9632,
+        "status": "ALERT"
+      },
+      {
+        "feature": "V3",
+        "psi": 0.7023,
+        "status": "ALERT"
+      }
+    ]
+  },
+  "hour_of_day shifted +12h (timezone bug)": {
+    "action": "TRIGGER_RETRAIN",
+    "n_alert": 7,
+    "n_warn": 12,
+    "n_ok": 12,
+    "score_psi": 0.40481116411770246,
+    "top_features": [
+      {
+        "feature": "hour_of_day",
+        "psi": 5.0196,
+        "status": "ALERT"
+      },
+      {
+        "feature": "V1",
+        "psi": 0.9632,
+        "status": "ALERT"
+      },
+      {
+        "feature": "V3",
+        "psi": 0.7138,
+        "status": "ALERT"
+      }
+    ]
+  }
+}
