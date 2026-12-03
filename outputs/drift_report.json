@@ -1,6 +1,6 @@
 {
   "no_injected_shift (held-out test)": {
-    "action": "TRIGGER_RETRAIN",
+    "action": "INVESTIGATE",
     "n_alert": 6,
     "n_warn": 12,
     "n_ok": 13,
@@ -9,43 +9,51 @@
       {
         "feature": "hour_of_day",
         "psi": 5.4532,
+        "psi_delta": 5.4532,
         "status": "ALERT"
       },
       {
         "feature": "V1",
         "psi": 0.9632,
+        "psi_delta": 0.9632,
         "status": "ALERT"
       },
       {
         "feature": "V3",
         "psi": 0.7138,
+        "psi_delta": 0.7138,
         "status": "ALERT"
       }
-    ]
+    ],
+    "null_rate_increase": []
   },
   "amount_x3 (inflation / new merchant mix)": {
-    "action": "TRIGGER_RETRAIN",
+    "action": "INVESTIGATE",
     "n_alert": 7,
     "n_warn": 12,
     "n_ok": 12,
     "score_psi": 0.013067901521957685,
     "top_features": [
       {
-        "feature": "hour_of_day",
-        "psi": 5.4532,
+        "feature": "Amount",
+        "psi": 0.3054,
+        "psi_delta": 0.2904,
         "status": "ALERT"
       },
       {
         "feature": "V1",
         "psi": 0.9632,
+        "psi_delta": 0.0,
         "status": "ALERT"
       },
       {
-        "feature": "V3",
-        "psi": 0.7138,
-        "status": "ALERT"
+        "feature": "V2",
+        "psi": 0.0251,
+        "psi_delta": 0.0,
+        "status": "OK"
       }
-    ]
+    ],
+    "null_rate_increase": []
   },
   "V14,V17 shifted -2 std (upstream feature change)": {
     "action": "TRIGGER_RETRAIN",
@@ -55,43 +63,56 @@
     "score_psi": 0.7299895439461241,
     "top_features": [
       {
-        "feature": "hour_of_day",
-        "psi": 5.4532,
-        "status": "ALERT"
-      },
-      {
         "feature": "V14",
         "psi": 4.804,
+        "psi_delta": 4.7288,
         "status": "ALERT"
       },
       {
         "feature": "V17",
         "psi": 3.4086,
-        "status": "ALERT"
-      }
-    ]
-  },
-  "V3 40% null (broken upstream join)": {
-    "action": "TRIGGER_RETRAIN",
-    "n_alert": 6,
-    "n_warn": 12,
-    "n_ok": 13,
-    "score_psi": 0.013260837546781215,
-    "top_features": [
-      {
-        "feature": "hour_of_day",
-        "psi": 5.4532,
+        "psi_delta": 3.3659,
         "status": "ALERT"
       },
       {
         "feature": "V1",
         "psi": 0.9632,
+        "psi_delta": 0.0,
+        "status": "ALERT"
+      }
+    ],
+    "null_rate_increase": []
+  },
+  "V3 40% null (broken upstream join)": {
+    "action": "INVESTIGATE",
+    "n_alert": 6,
+    "n_warn": 12,
+    "n_ok": 13,
+    "score_psi": 0.013260837546781217,
+    "top_features": [
+      {
+        "feature": "V1",
+        "psi": 0.9632,
+        "psi_delta": 0.0,
         "status": "ALERT"
       },
       {
+        "feature": "V2",
+        "psi": 0.0251,
+        "psi_delta": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "Amount",
+        "psi": 0.015,
+        "psi_delta": 0.0,
+        "status": "OK"
+      }
+    ],
+    "null_rate_increase": [
+      {
         "feature": "V3",
-        "psi": 0.7023,
-        "status": "ALERT"
+        "missing_rate": 0.397
       }
     ]
   },
@@ -103,20 +124,24 @@
     "score_psi": 0.40481116411770246,
     "top_features": [
       {
-        "feature": "hour_of_day",
-        "psi": 5.0196,
-        "status": "ALERT"
-      },
-      {
         "feature": "V1",
         "psi": 0.9632,
+        "psi_delta": 0.0,
         "status": "ALERT"
       },
       {
-        "feature": "V3",
-        "psi": 0.7138,
-        "status": "ALERT"
+        "feature": "V2",
+        "psi": 0.0251,
+        "psi_delta": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "Amount",
+        "psi": 0.015,
+        "psi_delta": 0.0,
+        "status": "OK"
       }
-    ]
+    ],
+    "null_rate_increase": []
   }
 }

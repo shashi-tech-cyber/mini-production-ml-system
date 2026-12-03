@@ -51,6 +51,7 @@ class PredictionResponse(BaseModel):
 
 
 class HealthResponse(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
     status: Literal["ok", "unavailable"]
     model_loaded: bool
     artifact_version: Optional[str] = None

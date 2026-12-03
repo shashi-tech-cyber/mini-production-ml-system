@@ -127,17 +127,29 @@ def compute_drift(new_raw: pd.DataFrame, ref: dict, ref_sample: pd.DataFrame, ne
 
 def decide_action(report: pd.DataFrame) -> str:
     """Retraining policy. Thresholds are documented in the report (Section 5)."""
+    # Score drift is the retrain trigger: input features of this dataset (PCA components) drift
+    # naturally over the day while the model's output stays stable, so feature alerts alone only
+    # open an investigation. Labelled-performance decay (not available here) would also trigger.
     n_alert = int((report["status"] == "ALERT").sum())
     score_alert = bool(((report["feature"] == "model_score") & (report["status"] == "ALERT")).any())
-    if score_alert or n_alert >= 3:
+    if score_alert:
         return "TRIGGER_RETRAIN"
     if n_alert >= 1 or (report["status"] == "WARN").sum() >= 3:
         return "INVESTIGATE"
     return "OK"
 
 
-def summarise(report: pd.DataFrame) -> dict:
-    feats = report[report["feature"] != "model_score"].sort_values("psi", ascending=False)
+def summarise(report: pd.DataFrame, baseline: pd.DataFrame = None) -> dict:
+    """Summary of one drift report. With a baseline (the clean batch), features are ranked by how much
+    their PSI rose versus that baseline, so injected faults stand out from natural drift."""
+    feats = report[report["feature"] != "model_score"].copy()
+    if baseline is not None:
+        base_psi = baseline.set_index("feature")["psi"]
+        feats["psi_delta"] = feats["psi"] - feats["feature"].map(base_psi)
+    else:
+        feats["psi_delta"] = feats["psi"]
+    feats = feats.sort_values("psi_delta", ascending=False)
+    nulls = feats[(feats["missing_rate"] - feats["ref_missing_rate"]) >= C.MISSING_WARN]
     score = report[report["feature"] == "model_score"]
     return {
         "action": decide_action(report),
@@ -145,7 +157,11 @@ def summarise(report: pd.DataFrame) -> dict:
         "n_warn": int((report["status"] == "WARN").sum()),
         "n_ok": int((report["status"] == "OK").sum()),
         "score_psi": float(score["psi"].iloc[0]) if len(score) else None,
-        "top_features": [{"feature": r.feature, "psi": round(float(r.psi), 4), "status": r.status} for r in feats.head(3).itertuples()],
+        "top_features": [
+            {"feature": r.feature, "psi": round(float(r.psi), 4), "psi_delta": round(float(r.psi_delta), 4), "status": r.status}
+            for r in feats.head(3).itertuples()
+        ],
+        "null_rate_increase": [{"feature": r.feature, "missing_rate": round(float(r.missing_rate), 3)} for r in nulls.itertuples()],
     }
 
 
@@ -179,14 +195,18 @@ def run_demo():
     ref, ref_sample = load_reference()
     scorer = Scorer(n_jobs=-1)
     test = pd.read_csv(C.PROC_DIR / "test.csv")
-    results, frames = {}, []
+    results, frames, baseline = {}, [], None
     for name, df in _scenarios(test).items():
         scores = scorer.score_dataframe(df)["fraud_probability"].to_numpy()
         rep = compute_drift(df, ref, ref_sample, scores)
+        if baseline is None:  # first scenario = clean held-out batch = "natural drift" baseline
+            baseline = rep
         rep.insert(0, "scenario", name)
         frames.append(rep)
-        results[name] = summarise(rep)
-        log.info("%-55s -> %s (alerts=%d warns=%d score_psi=%.3f)", name, results[name]["action"], results[name]["n_alert"], results[name]["n_warn"], results[name]["score_psi"])
+        results[name] = summarise(rep, baseline=None if len(frames) == 1 else baseline)
+        s = results[name]
+        log.info("%-55s -> %s (alerts=%d warns=%d score_psi=%.3f) top=%s nulls=%s", name, s["action"], s["n_alert"], s["n_warn"], s["score_psi"],
+                 [(t["feature"], t["psi_delta"]) for t in s["top_features"]], [t["feature"] for t in s["null_rate_increase"]])
     C.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     pd.concat(frames).to_csv(C.OUTPUT_DIR / "drift_report.csv", index=False)
     (C.OUTPUT_DIR / "drift_report.json").write_text(json.dumps(results, indent=2))
@@ -220,3 +240,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    

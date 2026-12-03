@@ -1,8 +1,8 @@
 [
   {
     "trial": 0,
-    "val_pr_auc": 0.03143936591002975,
-    "best_iteration": 99,
+    "val_pr_auc": 0.03400082652505964,
+    "best_iteration": 165,
     "params": {
       "n_estimators": 2000,
       "learning_rate": 0.1,
@@ -171,8 +171,8 @@
   },
   {
     "trial": 10,
-    "val_pr_auc": 0.031791352767683495,
-    "best_iteration": 47,
+    "val_pr_auc": 0.030576665086536628,
+    "best_iteration": 40,
     "params": {
       "n_estimators": 2000,
       "learning_rate": 0.05,

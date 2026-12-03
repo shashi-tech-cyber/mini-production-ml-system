@@ -1,9 +1,9 @@
 {
-  "artifact_version": "20261203-153927",
+  "artifact_version": "20261203-183147",
   "model": "LightGBM",
   "metric_used_for_early_stopping": "average_precision",
-  "threshold": 0.03803108282960843,
-  "baseline_threshold": 0.9957821130149278,
+  "threshold": 0.038031082829608404,
+  "baseline_threshold": 0.9957821130149274,
   "threshold_policy": "minimum expected cost on VALIDATION, cost_FN=20.0, cost_FP=1.0",
   "train_prior": 0.001842816790779874,
   "neg_pos_ratio": 541.6475409836065,
@@ -132,13 +132,13 @@
   "n_train": 198609,
   "n_val": 41735,
   "seed": 42,
-  "python": "3.10.2",
+  "python": "3.11.9",
   "libs": {
     "numpy": "1.26.4",
-    "pandas": "2.3.1",
-    "scipy": "1.15.3",
-    "scikit-learn": "1.7.1",
-    "lightgbm": "4.7.0"
+    "pandas": "2.2.2",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.4.2",
+    "lightgbm": "4.3.0"
   },
-  "created_at": "2026-12-03T15:39:27.480021+00:00"
+  "created_at": "2026-12-03T18:31:47.671307+00:00"
 }

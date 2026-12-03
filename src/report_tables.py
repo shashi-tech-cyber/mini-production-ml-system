@@ -86,8 +86,16 @@ def main():
     d = _read(O / "drift_report.json")
     if d:
         out.append("\n### Table 7 - Drift simulation\n")
-        rows = [[k, v["action"], v["n_alert"], v["n_warn"], f"{v['score_psi']:.3f}", ", ".join(f"{t['feature']} ({t['psi']})" for t in v["top_features"])] for k, v in d.items()]
-        out.append(md(["Scenario", "Action", "#ALERT", "#WARN", "Score PSI", "Top PSI features"], rows))
+        rows = [
+            [
+                k, v["action"], v["n_alert"], v["n_warn"], f"{v['score_psi']:.3f}",
+                ", ".join(f"{t['feature']} ({t['psi']:.2f}, {t['psi_delta']:+.2f})" for t in v["top_features"]),
+                ", ".join(f"{t['feature']} ({t['missing_rate']:.0%})" for t in v.get("null_rate_increase", [])) or "-",
+            ]
+            for k, v in d.items()
+        ]
+        out.append(md(["Scenario", "Action", "#ALERT", "#WARN", "Score PSI", "Top features: PSI (change vs clean batch)", "Null-rate increase"], rows))
+        out.append("\nThe first row is the clean held-out test split: it shows the *natural* drift of this dataset (feature PSI is high for several PCA components while the score PSI stays near 0). Other rows are ranked by PSI increase over that baseline.")
 
     path = O / "report_tables.md"
     O.mkdir(parents=True, exist_ok=True)
