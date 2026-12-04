@@ -1,0 +1,10 @@
+{
+  "feature": "V14",
+  "sign": -1,
+  "score_definition": "score = -1 * V14",
+  "threshold_on_score": 3.41515194777416,
+  "rule_text": "flag as fraud if V14 <= -3.4152",
+  "train_single_feature_auc": 0.9492007917974709,
+  "val_pr_auc": 0.613460297515593,
+  "val_expected_cost": 256.0
+}

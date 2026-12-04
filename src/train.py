@@ -28,6 +28,7 @@ from . import config as C
 from .features import build_preprocessor
 from .metrics import pick_threshold
 from .monitor import build_reference
+from .rule_baseline import fit_rule, save_rule
 
 log = logging.getLogger("train")
 
@@ -111,6 +112,11 @@ def main(argv=None):
     thr, cost = pick_threshold(y_va, p_va)
     thr_lr, cost_lr = pick_threshold(y_va, p_lr)
     log.info("LightGBM: val PR-AUC=%.4f threshold=%.5f expected cost=%.1f | LogReg: threshold=%.5f cost=%.1f", best["ap"], thr, cost, thr_lr, cost_lr)
+
+    # ---- rule baseline (feature from TRAIN, cutoff from VALIDATION; see src/rule_baseline.py)
+    rule = fit_rule(train, val)
+    save_rule(rule)
+    log.info("Rule baseline: %s (val PR-AUC %.4f, val cost %.1f)", rule["rule_text"], rule["val_pr_auc"], rule["val_expected_cost"])
 
     # ---- importance (gain), for the report ---------------------------------
     gain = model.booster_.feature_importance(importance_type="gain")

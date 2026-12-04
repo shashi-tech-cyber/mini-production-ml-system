@@ -79,7 +79,7 @@ python -m src.make_diagrams                      # architecture figures in docs/
 | Leakage | `Time`/`Class`/`row_id` never reach the model; imputer, range clipper and scaler fitted on train only; threshold and early stopping use validation only; test scored once |
 | Imbalance | Class-weighted loss (`scale_pos_weight` searched over 1, √ratio, ratio) + cost-based threshold; no oversampling |
 | Metrics | PR-AUC (primary), recall at fixed precision, F1/F1-macro at the operating point, expected cost; ROC-AUC reported as secondary only |
-| Baselines | Dummy (prior) and class-balanced logistic regression |
+| Baselines | Dummy (prior), a one-feature rule (`python -m src.rule_baseline`: strongest train feature V14, cutoff from validation) and class-balanced logistic regression |
 | Failure policy | LightGBM → logistic regression → training prior (never raises an alert); `degraded=true` in every fallback response |
 
 ## Monitoring blueprint (Phase 4)
@@ -106,6 +106,7 @@ All numbers come from outputs in `outputs/` and `artifacts/`
 | Model | Split | PR-AUC | Precision | Recall | F1 | F1-macro | Alerts / 10k |
 |---|---|---|---|---|---|---|---|
 | Dummy (prior) | test | 0.0013 | 0.000 | 0.000 | 0.000 | 0.500 | 0.0 |
+| Rule: V14 ≤ −3.4152 | test | 0.607 | 0.327 | 0.712 | 0.448 | 0.724 | 27.5 |
 | Logistic regression (balanced) | test | 0.692 | 0.470 | 0.750 | 0.578 | 0.789 | 20.2 |
 | LightGBM (class-weighted) | test | **0.763** | 0.549 | 0.750 | 0.634 | 0.817 | 17.3 |
 
@@ -125,7 +126,7 @@ Batch throughput: about 80,000 records/s at 100,000 rows (about 59,000 at 500,00
 
 **Drift demo.** The clean held-out split gives `INVESTIGATE` (score PSI 0.010); injected V14/V17 and hour shifts give `TRIGGER_RETRAIN` (score PSI 0.730 and 0.405); amount ×3 and 40% nulls in V3 give `INVESTIGATE`.
 
-**Tests.** `pytest` → 29 passed.
+**Tests.** `pytest` → 30 passed.
 
 ## Limitations
 

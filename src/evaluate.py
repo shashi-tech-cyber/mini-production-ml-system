@@ -43,20 +43,31 @@ def main():
         "lightgbm": (lgbm, meta["threshold"]),
     }
 
+    rule_path = C.ARTIFACT_DIR / "baseline_rule.json"
+    rule = json.loads(rule_path.read_text()) if rule_path.exists() else None
+
     data, scores = {}, {}
     for split in ("val", "test"):
         df = pd.read_csv(C.PROC_DIR / f"{split}.csv")
         X = pre.transform(df[C.RAW_INPUT_COLS])
         data[split] = df[C.TARGET].to_numpy()
         scores[split] = {n: m.predict_proba(X)[:, 1] for n, (m, _) in models.items()}
+        if rule:  # the rule works on the raw feature, not the preprocessed matrix
+            scores[split]["rule_baseline"] = rule["sign"] * df[rule["feature"]].to_numpy(float)
 
     results = {"models": {}, "threshold_policy": meta["threshold_policy"], "artifact_version": meta["artifact_version"]}
     for name, (_, thr) in models.items():
         results["models"][name] = {s: evaluate_scores(data[s], scores[s][name], thr) for s in ("val", "test")}
-    results["test_pr_auc_ci95"] = {n: bootstrap_ci(data["test"], scores["test"][n]) for n in ("logreg_balanced", "lightgbm")}
+    ci_names = ["logreg_balanced", "lightgbm"]
+    if rule:
+        results["models"]["rule_baseline"] = {s: evaluate_scores(data[s], scores[s]["rule_baseline"], rule["threshold_on_score"]) for s in ("val", "test")}
+        results["rule_baseline"] = {"rule_text": rule["rule_text"], "feature": rule["feature"], "train_single_feature_auc": rule["train_single_feature_auc"]}
+        ci_names.append("rule_baseline")
+    results["test_pr_auc_ci95"] = {n: bootstrap_ci(data["test"], scores["test"][n]) for n in ci_names}
     (C.OUTPUT_DIR / "metrics.json").write_text(json.dumps(results, indent=2))
 
-    for name in models:
+    plot_names = list(models) + (["rule_baseline"] if rule else [])
+    for name in plot_names:
         t = results["models"][name]["test"]
         log.info("TEST %-16s PR-AUC=%.4f ROC-AUC=%.4f P=%.3f R=%.3f F1=%.3f F1-macro=%.3f cost-reduction=%.1f%%", name, t["pr_auc"], t["roc_auc"], t["precision"], t["recall"], t["f1"], t["f1_macro"], t["cost_reduction_pct"])
     log.info("LightGBM test PR-AUC 95%% CI: %s", results["test_pr_auc_ci95"]["lightgbm"])
@@ -64,7 +75,7 @@ def main():
     # ---------------------------------------------------------------- plots ---
     y_te = data["test"]
     fig, ax = plt.subplots(figsize=(5.5, 4.2))
-    for name in models:
+    for name in plot_names:
         pr, rc, _ = precision_recall_curve(y_te, scores["test"][name])
         ax.plot(rc, pr, label=f"{name} (AP={results['models'][name]['test']['pr_auc']:.3f})")
     ax.axhline(y_te.mean(), ls=":", c="grey", label=f"prevalence={y_te.mean():.4f}")
